@@ -75,3 +75,7 @@
 #desearch-result-list li p {
     margin-block-start: 0.35rem;
 }
+
+#desearch-results[hidden] {
+    display: none;
+}
