@@ -72,22 +72,22 @@ container_exec php -r '
 '
 container_exec php occ app:enable desearch
 container_exec php < tests/search-client.php
-python3 tests/http.py routes
+python3 tests/http-routes.py routes
 docker_engine exec -i -u www-data -e NC_QA_CANARY="$NC_QA_CANARY" "$container" php < tests/storage.php
 
 container_exec php occ app:disable desearch
 container_exec php -- empty < tests/storage.php
-python3 tests/http.py disabled
+python3 tests/http-routes.py disabled
 container_exec php occ app:enable desearch
-python3 tests/http.py prepare-uninstall
+python3 tests/http-routes.py prepare-uninstall
 container_exec php occ app:remove desearch
 container_exec php -- empty < tests/storage.php
 container_exec test ! -d /var/www/html/custom_apps/desearch
-python3 tests/http.py disabled
+python3 tests/http-routes.py disabled
 
 {
     gzip -dc "$archive"
     docker_engine logs "$container" 2>&1
     container_exec cat /var/www/html/data/nextcloud.log
-} | python3 tests/http.py scan
+} | python3 tests/http-routes.py scan
 printf 'PASS Nextcloud QA suite\n'
