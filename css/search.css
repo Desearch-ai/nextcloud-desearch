@@ -6,6 +6,9 @@
     max-inline-size: 54rem;
     padding: clamp(1rem, 4vw, 2.5rem);
     margin-inline: auto;
+    background: var(--color-main-background);
+    color: var(--color-main-text);
+    border-radius: var(--border-radius-large);
 }
 
 #desearch-page h1 {
