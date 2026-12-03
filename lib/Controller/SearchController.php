@@ -106,7 +106,7 @@ final class SearchController extends Controller {
     }
 
     private function hasQueryString(): bool {
-        return (string)$this->request->getServer('QUERY_STRING') !== '';
+        return str_contains($this->request->getRequestUri(), '?');
     }
 
     private function userId(): string {
